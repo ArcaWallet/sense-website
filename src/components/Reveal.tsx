@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 export function Reveal({
   children,
@@ -13,15 +14,12 @@ export function Reveal({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [revealed, setRevealed] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
+  const shown = revealed || reducedMotion;
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setRevealed(true);
-      return;
-    }
+    if (!el || reducedMotion) return;
 
     let timer: ReturnType<typeof setTimeout>;
     const io = new IntersectionObserver(
@@ -40,13 +38,13 @@ export function Reveal({
       io.disconnect();
       clearTimeout(timer);
     };
-  }, [delay]);
+  }, [delay, reducedMotion]);
 
   return (
     <div
       ref={ref}
       className={`transition-[opacity,transform] duration-[.8s] ease-[cubic-bezier(.16,1,.3,1)] ${
-        revealed ? "translate-y-0 opacity-100" : "translate-y-[28px] opacity-0"
+        shown ? "translate-y-0 opacity-100" : "translate-y-[28px] opacity-0"
       } ${className}`}
     >
       {children}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 export function Counter({
   target,
@@ -15,15 +16,11 @@ export function Counter({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [value, setValue] = useState(0);
+  const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setValue(target);
-      return;
-    }
+    if (!el || reducedMotion) return;
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -46,12 +43,12 @@ export function Counter({
 
     io.observe(el);
     return () => io.disconnect();
-  }, [target]);
+  }, [target, reducedMotion]);
 
   return (
     <div ref={ref} className={className}>
       {prefix}
-      {value.toLocaleString()}
+      {(reducedMotion ? target : value).toLocaleString()}
       {suffix}
     </div>
   );

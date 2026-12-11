@@ -56,11 +56,11 @@ export function Nav({ darkTop = false }: { darkTop?: boolean }) {
     };
   }, []);
 
+  // Section highlighting only applies on the homepage; elsewhere nothing is highlighted.
+  const highlightedHref = onHomepage ? activeHref : "";
+
   useEffect(() => {
-    if (!onHomepage) {
-      setActiveHref("");
-      return;
-    }
+    if (!onHomepage) return;
 
     const sections = links
       .map((link) => document.querySelector(link.href))
@@ -133,7 +133,7 @@ export function Nav({ darkTop = false }: { darkTop?: boolean }) {
               key={link.href}
               href={onHomepage ? link.href : `/${link.href}`}
               className={`no-underline transition-colors ${linkHoverClass} ${linkColorClass(
-                activeHref === link.href
+                highlightedHref === link.href
               )}`}
             >
               {link.label}
@@ -190,7 +190,7 @@ export function Nav({ darkTop = false }: { darkTop?: boolean }) {
               href={onHomepage ? link.href : `/${link.href}`}
               onClick={() => setMenuOpen(false)}
               className={`no-underline transition-colors hover:text-bone ${
-                activeHref === link.href ? "text-bone" : "text-bone/65"
+                highlightedHref === link.href ? "text-bone" : "text-bone/65"
               }`}
             >
               {link.label}
