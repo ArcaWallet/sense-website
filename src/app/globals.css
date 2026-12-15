@@ -26,6 +26,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* The shared footer stays off 404 pages (EmptyScan carries data-not-found). */
+body:has([data-not-found]) [data-site-footer] {
+  display: none;
+}
+
 @layer base {
   body {
     margin: 0;
@@ -40,6 +45,12 @@ html {
   }
   a:hover {
     color: var(--color-flame-hover);
+  }
+
+  /* Keyboard focus only. currentColor always contrasts with the element's own background. */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
 }
 
@@ -103,12 +114,17 @@ html {
   to { top: 84%; }
 }
 
+/* Reduced motion: decorative loops are switched off where they're defined
+   (motion-reduce: classes), movement turns into plain fades, and hover/colour
+   transitions keep working so state changes stay visible. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  html {
+    scroll-behavior: auto;
+  }
+  .reduced-fade {
+    animation-name: fadein !important;
+    animation-duration: 0.3s !important;
+    animation-delay: 0s !important;
+    animation-timing-function: ease-out !important;
   }
 }

@@ -5,8 +5,8 @@ export function Proximity() {
   return (
     <section className="grid grid-cols-1 items-center gap-[40px] bg-ink px-[5vw] py-[56px] text-bone md:grid-cols-[0.9fr_1.1fr] md:gap-[6vw] md:py-[110px]">
       <Reveal className="relative order-2 mx-auto flex h-[190px] w-[280px] items-center justify-center md:order-none md:h-[220px] md:w-[340px]">
-        <span className="absolute h-[70px] w-[70px] animate-[ping_2.8s_ease-out_infinite] rounded-full bg-flame opacity-50" />
-        <span className="absolute h-[70px] w-[70px] animate-[ping_2.8s_ease-out_infinite] rounded-full bg-flame opacity-50 [animation-delay:1.4s]" />
+        <span className="absolute h-[70px] w-[70px] animate-[ping_2.8s_ease-out_infinite] motion-reduce:hidden rounded-full bg-flame opacity-50" />
+        <span className="absolute h-[70px] w-[70px] animate-[ping_2.8s_ease-out_infinite] motion-reduce:hidden rounded-full bg-flame opacity-50 [animation-delay:1.4s]" />
         <div className="relative flex w-[260px] items-start gap-[12px] rounded-[20px] bg-bone/96 px-[16px] py-[14px] text-ink shadow-[0_20px_50px_rgba(0,0,0,.5)] md:w-[320px]">
           <Image
             src="/assets/sense-logo.png"

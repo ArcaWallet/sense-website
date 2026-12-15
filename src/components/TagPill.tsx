@@ -12,7 +12,7 @@ const TAG_STYLES: Record<Tag, string> = {
 export function TagPill({ tag }: { tag: Tag }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full px-[11px] py-[5px] font-mono text-[10.5px] font-semibold tracking-[0.08em] uppercase ${TAG_STYLES[tag]}`}
+      className={`inline-flex items-center rounded-full px-[11px] py-[5px] font-mono text-[11px] font-semibold tracking-[0.08em] uppercase ${TAG_STYLES[tag]}`}
     >
       {TAG_LABELS[tag]}
     </span>

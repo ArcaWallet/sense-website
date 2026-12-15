@@ -1,24 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, type Transition } from "framer-motion";
 import { Barcode } from "@/components/Barcode";
 import { Grain } from "@/components/Grain";
 import { ComingSoon } from "@/components/ComingSoon";
 
+const mobileQuery = "(max-width: 767px)";
+
+function subscribeToMobile(onChange: () => void) {
+  const mq = window.matchMedia(mobileQuery);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+
+// null until the browser reports its width, so the card fan never starts from the wrong layout.
 function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  return isMobile;
+  return useSyncExternalStore<boolean | null>(
+    subscribeToMobile,
+    () => window.matchMedia(mobileQuery).matches,
+    () => null
+  );
 }
 
 const rings = [
@@ -195,7 +198,7 @@ export function Hero() {
       {rings.map((ring) => (
         <div
           key={ring.size}
-          className={`absolute top-1/2 left-1/2 rounded-full border-[30px] ${ring.color} animate-[fadein_1.4s_both]`}
+          className={`absolute top-1/2 left-1/2 rounded-full border-[30px] ${ring.color} animate-[fadein_1.4s_both] reduced-fade`}
           style={{
             width: ring.size,
             height: ring.size,
@@ -206,6 +209,9 @@ export function Hero() {
         />
       ))}
 
+      {isMobile === null ? (
+        <div aria-hidden="true" className="relative mb-[10px] h-[190px] w-full max-w-[1100px] md:h-[252px]" />
+      ) : (
       <motion.div
         aria-hidden="true"
         className="relative mb-[10px] h-[190px] w-full max-w-[1100px] md:h-[252px]"
@@ -260,7 +266,7 @@ export function Hero() {
           shade={0.2}
           overlay={
             <div
-              className="pointer-events-none absolute inset-0 w-[60%] animate-[sheen_3.4s_1.6s_ease-in-out_infinite]"
+              className="pointer-events-none absolute inset-0 w-[60%] animate-[sheen_3.4s_1.6s_ease-in-out_infinite] motion-reduce:hidden"
               style={{
                 background: "linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent)",
               }}
@@ -484,6 +490,7 @@ export function Hero() {
         </>
         )}
       </motion.div>
+      )}
 
       <div className="relative max-w-[1000px] text-center">
         <Image
@@ -492,7 +499,7 @@ export function Hero() {
           width={104}
           height={104}
           priority
-          className="mx-auto -mt-[6px] mb-[6px] block animate-[pop_.7s_1.15s_cubic-bezier(.2,.9,.3,1.2)_both]"
+          className="mx-auto -mt-[6px] mb-[6px] block animate-[pop_.7s_1.15s_cubic-bezier(.2,.9,.3,1.2)_both] reduced-fade"
         />
         <motion.h1
           className="m-0 flex flex-wrap justify-center gap-x-[.28em] gap-y-0 text-[clamp(48px,8.2vw,116px)] leading-[0.9] font-bold tracking-[-0.05em]"
@@ -513,13 +520,13 @@ export function Hero() {
           ))}
         </motion.h1>
         <p
-          className="mx-auto mt-[20px] max-w-[560px] animate-[rise_.8s_cubic-bezier(.16,1,.3,1)_both] text-[19px] leading-[1.5] text-bone/62"
+          className="mx-auto mt-[20px] max-w-[560px] animate-[rise_.8s_cubic-bezier(.16,1,.3,1)_both] reduced-fade text-[19px] leading-[1.5] text-bone/62"
           style={{ animationDelay: "2.05s" }}
         >
           Gift cards, memberships, loyalty, passes. Everything with a barcode - scanned once, organized forever, and one tap away the moment you walk out the door.
         </p>
         <div
-          className="mt-[26px] flex animate-[rise_.8s_cubic-bezier(.16,1,.3,1)_both] flex-col items-center justify-center gap-[14px] md:flex-row md:gap-[16px]"
+          className="mt-[26px] flex animate-[rise_.8s_cubic-bezier(.16,1,.3,1)_both] reduced-fade flex-col items-center justify-center gap-[14px] md:flex-row md:gap-[16px]"
           style={{ animationDelay: "2.2s" }}
         >
           <ComingSoon tone="dark" size="lg" label="Coming soon to iOS" />

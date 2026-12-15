@@ -30,10 +30,12 @@ export function BlogList({ posts }: { posts: PostSummary[] }) {
   );
 
   const [featured, ...rest] = filtered;
+  // Only offer filters that would show something.
+  const usedTags = ALL_TAGS.filter((tag) => posts.some((post) => post.tags?.includes(tag)));
 
   return (
     <>
-      <div className="relative overflow-hidden bg-ink px-[5vw] pt-[64px] pb-[40px] text-bone md:pt-[100px] md:pb-[48px]">
+      <div className="relative overflow-hidden bg-ink px-[5vw] pt-[112px] pb-[40px] text-bone md:pt-[150px] md:pb-[48px]">
         <Grain frequency={0.85} opacity={0.06} />
         <div
           className="pointer-events-none absolute -top-[140px] -right-[100px] h-[420px] w-[420px] rounded-full opacity-70"
@@ -51,6 +53,7 @@ export function BlogList({ posts }: { posts: PostSummary[] }) {
             <button
               type="button"
               onClick={() => setActiveTag("all")}
+              aria-pressed={activeTag === "all"}
               className={`rounded-full border px-[15px] py-[8px] font-mono text-[11px] font-semibold tracking-[0.09em] uppercase transition-colors ${
                 activeTag === "all"
                   ? "border-bone bg-bone text-ink"
@@ -59,11 +62,12 @@ export function BlogList({ posts }: { posts: PostSummary[] }) {
             >
               All
             </button>
-            {ALL_TAGS.map((tag) => (
+            {usedTags.map((tag) => (
               <button
                 key={tag}
                 type="button"
                 onClick={() => setActiveTag(tag)}
+                aria-pressed={activeTag === tag}
                 className={`rounded-full border px-[15px] py-[8px] font-mono text-[11px] font-semibold tracking-[0.09em] uppercase transition-colors ${
                   activeTag === tag
                     ? "border-bone bg-bone text-ink"
@@ -134,12 +138,15 @@ export function BlogList({ posts }: { posts: PostSummary[] }) {
                         alt=""
                         fill
                         sizes="(min-width: 768px) 33vw, 100vw"
-                        className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
                       />
                       {post.tags && post.tags.length > 0 && (
                         <div className="absolute top-[12px] left-[12px] flex flex-wrap gap-[6px]">
+                          {/* Solid bone backing so the pill's tint reads the same over any cover image. */}
                           {post.tags.map((tag) => (
-                            <TagPill key={tag} tag={tag} />
+                            <span key={tag} className="rounded-full bg-bone">
+                              <TagPill tag={tag} />
+                            </span>
                           ))}
                         </div>
                       )}

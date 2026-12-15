@@ -54,9 +54,9 @@ export function ProductScroll() {
     <div id="product" ref={sectionRef} className="relative">
       {/* Mobile: plain stacked steps, no sticky/scroll-jack */}
       <section className="bg-bone px-[5vw] py-[64px] text-ink md:hidden">
-        <div className="mb-[32px] font-mono text-[11.5px] tracking-[0.18em] text-ink-muted uppercase">
+        <h2 className="m-0 mb-[32px] font-mono text-[11.5px] font-normal tracking-[0.18em] text-ink-muted uppercase">
           Scan · Store · Access
-        </div>
+        </h2>
         <div className="flex flex-col gap-[48px]">
           {steps.map((s) => (
             <Reveal key={s.heading}>
@@ -84,15 +84,15 @@ export function ProductScroll() {
           />
 
           <div className="relative">
-            <div className="mb-[26px] font-mono text-[11.5px] tracking-[0.18em] text-ink-muted uppercase">
+            <h2 className="m-0 mb-[26px] font-mono text-[11.5px] font-normal tracking-[0.18em] text-ink-muted uppercase">
               Scan · Store · Access
-            </div>
+            </h2>
             <div className="relative min-h-[300px]">
               {steps.map((s, i) => (
                 <div
                   key={s.heading}
                   className={`absolute inset-0 transition-[opacity,transform] duration-[.5s] ${
-                    step === i ? "opacity-100" : "translate-y-[18px] opacity-0"
+                    step === i ? "opacity-100" : "translate-y-[18px] opacity-0 motion-reduce:translate-y-0"
                   }`}
                 >
                   <h3 className="m-0 text-[clamp(30px,3.6vw,50px)] leading-[1.02] tracking-[-0.035em]">
@@ -121,7 +121,7 @@ export function ProductScroll() {
               <div
                 key={s.image}
                 className={`absolute inset-0 transition-[opacity,transform] duration-[.55s] ${
-                  step === i ? "scale-100 opacity-100" : "scale-[.96] opacity-0"
+                  step === i ? "scale-100 opacity-100" : "scale-[.96] opacity-0 motion-reduce:scale-100"
                 }`}
               >
                 <Image src={s.image} alt={s.alt} fill sizes="330px" className="object-contain" />

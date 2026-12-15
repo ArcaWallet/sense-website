@@ -32,7 +32,7 @@ export function ComingSoon({
   const dot =
     tone === "flame"
       ? "bg-ink"
-      : "bg-flame animate-[status-pulse_1.8s_ease-out_infinite]";
+      : "bg-flame animate-[status-pulse_1.8s_ease-out_infinite] motion-reduce:animate-none";
 
   return (
     <span

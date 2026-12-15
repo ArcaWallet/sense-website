@@ -69,7 +69,7 @@ export function Pricing() {
           </div>
           <a
             href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Brand partnership")}`}
-            className="mt-[26px] text-[15px] font-semibold text-sage-ink no-underline transition-colors hover:text-flame"
+            className="mt-[16px] inline-flex min-h-[44px] items-center self-start text-[15px] font-semibold text-sage-ink no-underline transition-colors hover:text-flame"
           >
             Talk to us →
           </a>

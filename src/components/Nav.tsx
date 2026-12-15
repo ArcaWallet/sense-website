@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -44,6 +44,28 @@ export function Nav({ darkTop = false }: { darkTop?: boolean }) {
   const [solid, setSolid] = useState(false);
   const [activeHref, setActiveHref] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  // While the mobile menu is open: Escape closes it and returns focus to the
+  // menu button, and a tap anywhere outside the nav closes it.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 60);
@@ -100,12 +122,19 @@ export function Nav({ darkTop = false }: { darkTop?: boolean }) {
 
   return (
     <nav
+      ref={navRef}
       className={`fixed inset-x-0 top-0 z-50 border-b px-[5vw] py-[18px] transition-[background-color,backdrop-filter,border-color] duration-[.35s] ${
         showSolid
           ? "border-bone/12 bg-ink/72 backdrop-blur-[14px] backdrop-saturate-[1.6]"
           : "border-transparent bg-transparent"
       }`}
     >
+      <a
+        href="#main"
+        className="sr-only rounded-full bg-bone text-[14px] font-bold text-ink no-underline focus:not-sr-only focus:absolute focus:top-[16px] focus:left-[5vw] focus:z-[60] focus:px-[18px] focus:py-[11px]"
+      >
+        Skip to content
+      </a>
       <div className="flex items-center justify-between">
         <a
           href={onHomepage ? "#top" : "/#top"}
@@ -151,11 +180,12 @@ export function Nav({ darkTop = false }: { darkTop?: boolean }) {
         <div className="flex items-center gap-[14px] md:hidden">
           <ComingSoon tone={useDarkText ? "light" : "dark"} size="sm" />
           <button
+            ref={menuButtonRef}
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
-            className={`flex h-[32px] w-[32px] flex-none items-center justify-center rounded-full ${
+            className={`-mr-[6px] flex h-[44px] w-[44px] flex-none items-center justify-center rounded-full ${
               useDarkText ? "text-ink" : "text-bone"
             }`}
           >

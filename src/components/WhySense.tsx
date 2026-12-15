@@ -142,7 +142,7 @@ export function WhySense() {
             {["Encrypted", "Issuer-controlled", "Handled"].map((chip) => (
               <span
                 key={chip}
-                className="rounded-full border border-bone/20 px-[12px] py-[8px] font-mono text-[10.5px] tracking-[0.12em] text-bone/60 uppercase"
+                className="rounded-full border border-bone/20 px-[12px] py-[8px] font-mono text-[11px] tracking-[0.12em] text-bone/60 uppercase"
               >
                 {chip}
               </span>
@@ -183,7 +183,7 @@ export function WhySense() {
             {["A hundred apps", "A junk drawer", "Expired unnoticed"].map((chip) => (
               <span
                 key={chip}
-                className="rounded-full border border-ink/45 px-[12px] py-[8px] font-mono text-[10.5px] tracking-[0.12em] text-ink uppercase"
+                className="rounded-full border border-ink/45 px-[12px] py-[8px] font-mono text-[11px] tracking-[0.12em] text-ink uppercase"
               >
                 {chip}
               </span>
