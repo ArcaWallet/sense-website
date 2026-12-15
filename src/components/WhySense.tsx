@@ -46,6 +46,8 @@ function LibraryCard({ transform, z }: { transform: string; z: number }) {
   return (
     <CardSlot transform={transform} z={z}>
       <div
+        role="img"
+        aria-label="Public library card"
         className="relative h-full w-full"
         style={{ background: "linear-gradient(155deg,#3a4f56 0%,#28383d 45%,#161f22 100%)" }}
       >
@@ -116,10 +118,10 @@ export function WhySense() {
           className="flex flex-col overflow-hidden rounded-[22px] border border-bone/14 p-[24px] md:p-[34px]"
         >
           <div className="flex items-baseline justify-between gap-[16px]">
-            <div className="font-mono text-[11.5px] tracking-[0.16em] text-bone/45 uppercase">
+            <div className="font-mono text-[11.5px] tracking-[0.16em] text-bone-muted uppercase">
               Locked down
             </div>
-            <div className="font-mono text-[11.5px] tracking-[0.14em] text-bone/28 uppercase">
+            <div className="font-mono text-[11.5px] tracking-[0.14em] text-bone-muted uppercase">
               Already solved
             </div>
           </div>
@@ -133,7 +135,7 @@ export function WhySense() {
           <div className="text-[30px] font-bold tracking-[-0.03em] text-bone/62">
             IDs. Credit. Debit.
           </div>
-          <p className="mt-[12px] mb-[22px] max-w-[430px] text-[16.5px] leading-[1.55] text-bone/45">
+          <p className="mt-[12px] mb-[22px] max-w-[430px] text-[16.5px] leading-[1.55] text-bone-muted">
             Chips, holograms, tamper seals, issuer approval. A whole industry protects these three, and Apple Wallet already took them off your hands.
           </p>
           <div className="mt-auto flex flex-wrap gap-[8px]">
@@ -156,10 +158,10 @@ export function WhySense() {
           <div className="absolute top-[-150px] right-[-170px] h-[460px] w-[460px] rounded-full border-[26px] border-white/16" />
 
           <div className="relative flex items-baseline justify-between gap-[16px]">
-            <div className="font-mono text-[11.5px] tracking-[0.16em] uppercase opacity-[.85]">
+            <div className="font-mono text-[11.5px] tracking-[0.16em] text-ink uppercase">
               Left over
             </div>
-            <div className="font-mono text-[11.5px] tracking-[0.14em] uppercase opacity-[.55]">
+            <div className="font-mono text-[11.5px] tracking-[0.14em] text-ink uppercase">
               Nobody&apos;s problem
             </div>
           </div>
@@ -174,14 +176,14 @@ export function WhySense() {
           <div className="relative text-[30px] font-bold tracking-[-0.03em]">
             Gift cards. Memberships. Loyalty Programs. Passes.
           </div>
-          <p className="relative mt-[12px] mb-[22px] max-w-[450px] text-[16.5px] leading-[1.55] text-white/85">
+          <p className="relative mt-[12px] mb-[22px] max-w-[450px] text-[16.5px] leading-[1.55] text-ink">
             No chip, no issuer, no bank approval - just a number you&apos;re allowed to keep. So they ended up in a hundred brand apps, a junk drawer, and an email you&apos;ll never find again.
           </p>
           <div className="relative mt-auto flex flex-wrap gap-[8px]">
             {["A hundred apps", "A junk drawer", "Expired unnoticed"].map((chip) => (
               <span
                 key={chip}
-                className="rounded-full border border-white/45 px-[12px] py-[8px] font-mono text-[10.5px] tracking-[0.12em] text-white uppercase"
+                className="rounded-full border border-ink/45 px-[12px] py-[8px] font-mono text-[10.5px] tracking-[0.12em] text-ink uppercase"
               >
                 {chip}
               </span>
@@ -219,7 +221,7 @@ export function WhySense() {
                 "repeating-linear-gradient(90deg,#101314 0 2px,transparent 2px 4px,#101314 4px 5px,transparent 5px 9px)",
             }}
           />
-          <span className="font-mono text-[11px] leading-[1.5] tracking-[0.14em] text-ink/45 uppercase">
+          <span className="font-mono text-[11px] leading-[1.5] tracking-[0.14em] text-ink-muted uppercase">
             Code 128
             <br />
             QR · PDF417

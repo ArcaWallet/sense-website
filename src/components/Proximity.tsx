@@ -18,7 +18,7 @@ export function Proximity() {
           <div className="flex-1">
             <div className="flex items-baseline justify-between">
               <span className="text-[15px] font-bold">You&apos;re near Target</span>
-              <span className="text-[12px] text-ink/45">now</span>
+              <span className="text-[12px] text-ink-muted">now</span>
             </div>
             <div className="mt-[2px] text-[14px] text-ink/60">3 cards · $61.20 available</div>
             <div className="text-[14px] text-ink/60">Expires 8/10/27</div>

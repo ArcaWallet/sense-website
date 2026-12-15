@@ -114,7 +114,7 @@ export function BlogList({ posts }: { posts: PostSummary[] }) {
                 <p className="mt-[12px] max-w-[44ch] text-[15px] leading-relaxed text-ink/70">
                   {featured.excerpt}
                 </p>
-                <span className="mt-[14px] block font-mono text-[11px] tracking-[0.14em] text-ink/45 uppercase">
+                <span className="mt-[14px] block font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
                   {formatDate(featured.publishedAt)}
                 </span>
               </div>
@@ -144,7 +144,7 @@ export function BlogList({ posts }: { posts: PostSummary[] }) {
                         </div>
                       )}
                     </div>
-                    <span className="mt-[14px] block font-mono text-[11px] tracking-[0.14em] text-ink/45 uppercase">
+                    <span className="mt-[14px] block font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
                       {formatDate(post.publishedAt)}
                     </span>
                     <h3 className="mt-[6px] text-[16px] leading-tight font-bold tracking-[-0.01em] text-ink">

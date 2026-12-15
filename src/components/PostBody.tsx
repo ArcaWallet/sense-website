@@ -32,7 +32,7 @@ const components: PortableTextComponents = {
         href={value?.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-flame underline underline-offset-2 hover:text-flame-hover"
+        className="text-ink underline decoration-flame decoration-2 underline-offset-2 hover:text-flame-hover"
       >
         {children}
       </a>

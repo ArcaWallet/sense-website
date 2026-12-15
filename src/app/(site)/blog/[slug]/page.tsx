@@ -84,7 +84,7 @@ export default async function BlogPostPage({
       <div className="mx-auto max-w-[720px]">
         <Link
           href="/blog"
-          className="mb-[20px] inline-flex items-center gap-[6px] font-mono text-[11px] tracking-[0.1em] text-ink/50 no-underline uppercase transition-colors hover:text-flame"
+          className="mb-[20px] inline-flex items-center gap-[6px] font-mono text-[11px] tracking-[0.1em] text-ink-muted no-underline uppercase transition-colors hover:text-flame"
         >
           ← Blog
         </Link>
@@ -95,7 +95,7 @@ export default async function BlogPostPage({
             ))}
           </div>
         )}
-        <span className="font-mono text-[11px] tracking-[0.14em] text-ink/45 uppercase">
+        <span className="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
           {new Date(post.publishedAt).toLocaleDateString("en-US", {
             month: "long",
             day: "numeric",
@@ -127,7 +127,7 @@ export default async function BlogPostPage({
 
         <Link
           href="/blog"
-          className="mt-[28px] inline-flex items-center gap-[6px] font-mono text-[11px] tracking-[0.1em] text-ink/50 no-underline uppercase transition-colors hover:text-flame"
+          className="mt-[28px] inline-flex items-center gap-[6px] font-mono text-[11px] tracking-[0.1em] text-ink-muted no-underline uppercase transition-colors hover:text-flame"
         >
           ← Back to Blog
         </Link>

@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, type Transition } from "framer-motion";
-import { APP_STORE_URL } from "@/lib/constants";
 import { Barcode } from "@/components/Barcode";
 import { Grain } from "@/components/Grain";
+import { ComingSoon } from "@/components/ComingSoon";
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(false);
@@ -207,6 +207,7 @@ export function Hero() {
       ))}
 
       <motion.div
+        aria-hidden="true"
         className="relative mb-[10px] h-[190px] w-full max-w-[1100px] md:h-[252px]"
         variants={fanVariants}
         initial={shouldReduceMotion ? "visible" : "hidden"}
@@ -499,9 +500,11 @@ export function Hero() {
           initial={shouldReduceMotion ? "visible" : "hidden"}
           animate="visible"
         >
+          <span className="sr-only">Your wallet&apos;s missing half.</span>
           {headlineWords.map((word) => (
             <motion.span
               key={word.text}
+              aria-hidden="true"
               variants={wordVariants}
               className={word.flame ? "text-flame" : ""}
             >
@@ -519,14 +522,9 @@ export function Hero() {
           className="mt-[26px] flex animate-[rise_.8s_cubic-bezier(.16,1,.3,1)_both] flex-col items-center justify-center gap-[14px] md:flex-row md:gap-[16px]"
           style={{ animationDelay: "2.2s" }}
         >
-          <a
-            href={APP_STORE_URL}
-            className="rounded-full bg-flame px-[32px] py-[19px] text-[16.5px] font-bold text-white no-underline transition-colors hover:bg-bone hover:text-ink"
-          >
-            Pre-order coming soon
-          </a>
-          <span className="text-center font-mono text-[12px] leading-[1.6] tracking-[0.1em] text-bone/40 uppercase md:text-left">
-            iOS · free at launch
+          <ComingSoon tone="dark" size="lg" label="Coming soon to iOS" />
+          <span className="text-center font-mono text-[12px] leading-[1.6] tracking-[0.1em] text-bone-muted uppercase md:text-left">
+            Free at launch
             <br />
             nothing leaves your phone
           </span>

@@ -1,12 +1,12 @@
 import { TAG_LABELS, type Tag } from "@/sanity/lib/queries";
 
 const TAG_STYLES: Record<Tag, string> = {
-  product: "bg-flame/14 text-flame",
+  product: "bg-flame/14 text-ink",
   design: "bg-slate/16 text-slate",
-  company: "bg-ink/8 text-ink/55",
+  company: "bg-ink/8 text-ink-muted",
   security: "bg-slate-mid/18 text-slate-mid",
   news: "bg-sage/30 text-sage-ink",
-  tips: "bg-flame-hover/16 text-flame-hover",
+  tips: "bg-flame-hover/16 text-ink",
 };
 
 export function TagPill({ tag }: { tag: Tag }) {

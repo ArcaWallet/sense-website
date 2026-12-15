@@ -1,5 +1,5 @@
-import { APP_STORE_URL } from "@/lib/constants";
 import { Reveal } from "@/components/Reveal";
+import { ComingSoon } from "@/components/ComingSoon";
 
 export function Footer() {
   return (
@@ -11,19 +11,14 @@ export function Footer() {
         <h2 className="m-0 mx-auto max-w-[900px] text-[clamp(38px,6vw,86px)] leading-[0.94] tracking-[-0.05em] font-bold">
           If it has a barcode, it belongs in Sense.
         </h2>
-        <a
-          href={APP_STORE_URL}
-          className="mt-[38px] inline-block rounded-full bg-ink px-[34px] py-[20px] text-[17px] font-bold text-white no-underline transition-colors hover:bg-white hover:text-flame"
-        >
-          Pre-order coming soon
-        </a>
-        <p className="mt-[16px] text-[14px] text-white/75">iOS · Free at launch</p>
+        <ComingSoon tone="flame" size="lg" label="Coming soon to iOS" className="mt-[38px]" />
+        <p className="mt-[14px] text-[14px] text-ink">Free at launch</p>
       </Reveal>
 
       <div className="relative mt-[56px] flex flex-wrap items-center justify-center gap-[14px] border-t border-white/28 pt-[22px] md:mt-[96px]">
         <span className="relative top-[0.27em] font-brand text-[26px] leading-none">sense</span>
         <span aria-hidden="true" className="h-[18px] w-px bg-white/45" />
-        <span className="text-[14.5px] font-semibold tracking-[-0.01em]">
+        <span className="text-[14.5px] font-semibold tracking-[-0.01em] text-ink">
           Makes Sense LLC · © 2026
         </span>
       </div>

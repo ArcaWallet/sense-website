@@ -5,12 +5,12 @@ import { useRef, useState, useSyncExternalStore } from "react";
 type CopyState = "idle" | "copied" | "failed";
 
 const socialClass =
-  "inline-flex items-center gap-[7px] rounded-full bg-ink px-[16px] py-[8px] text-[13px] font-semibold text-bone no-underline transition-colors hover:bg-flame focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "inline-flex items-center gap-[7px] rounded-full bg-ink px-[16px] py-[8px] text-[13px] font-semibold text-bone no-underline transition-colors hover:bg-flame hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 const copyStateClass: Record<CopyState, string> = {
-  idle: "text-ink shadow-[inset_0_0_0_1.5px_rgba(16,19,20,.28)] hover:bg-flame hover:text-white hover:shadow-[inset_0_0_0_1.5px_#e8503a]",
-  copied: "bg-flame text-white shadow-[inset_0_0_0_1.5px_#e8503a]",
-  failed: "text-flame shadow-[inset_0_0_0_1.5px_rgba(232,80,58,.55)]",
+  idle: "text-ink shadow-[inset_0_0_0_1.5px_rgba(16,19,20,.28)] hover:bg-flame hover:text-ink hover:shadow-[inset_0_0_0_1.5px_#e8503a]",
+  copied: "bg-flame text-ink shadow-[inset_0_0_0_1.5px_#e8503a]",
+  failed: "text-ink shadow-[inset_0_0_0_1.5px_rgba(232,80,58,.55)]",
 };
 
 const copyLabel: Record<CopyState, string> = {
@@ -95,7 +95,7 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
 
   return (
     <div className="flex flex-wrap items-center gap-[10px]">
-      <span className="font-mono text-[11px] tracking-[0.14em] text-ink/45 uppercase">
+      <span className="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
         Share
       </span>
       <a

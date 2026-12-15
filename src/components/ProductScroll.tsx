@@ -54,7 +54,7 @@ export function ProductScroll() {
     <div id="product" ref={sectionRef} className="relative">
       {/* Mobile: plain stacked steps, no sticky/scroll-jack */}
       <section className="bg-bone px-[5vw] py-[64px] text-ink md:hidden">
-        <div className="mb-[32px] font-mono text-[11.5px] tracking-[0.18em] text-flame uppercase">
+        <div className="mb-[32px] font-mono text-[11.5px] tracking-[0.18em] text-ink-muted uppercase">
           Scan · Store · Access
         </div>
         <div className="flex flex-col gap-[48px]">
@@ -84,7 +84,7 @@ export function ProductScroll() {
           />
 
           <div className="relative">
-            <div className="mb-[26px] font-mono text-[11.5px] tracking-[0.18em] text-flame uppercase">
+            <div className="mb-[26px] font-mono text-[11.5px] tracking-[0.18em] text-ink-muted uppercase">
               Scan · Store · Access
             </div>
             <div className="relative min-h-[300px]">

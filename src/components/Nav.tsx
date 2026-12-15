@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { APP_STORE_URL } from "@/lib/constants";
+import { ComingSoon } from "@/components/ComingSoon";
 
 const links = [
   { href: "#system", label: "Why Sense" },
@@ -92,7 +92,7 @@ export function Nav({ darkTop = false }: { darkTop?: boolean }) {
     useDarkText
       ? active
         ? "text-ink"
-        : "text-ink/55"
+        : "text-ink-muted"
       : active
         ? "text-bone"
         : "text-bone/65";
@@ -145,21 +145,11 @@ export function Nav({ darkTop = false }: { darkTop?: boolean }) {
           >
             Blog
           </Link>
-          <a
-            href={APP_STORE_URL}
-            className="rounded-full bg-flame px-[20px] py-[11px] font-bold text-white no-underline transition-colors hover:bg-bone hover:text-ink"
-          >
-            Pre-order
-          </a>
+          <ComingSoon tone={useDarkText ? "light" : "dark"} size="sm" />
         </div>
 
         <div className="flex items-center gap-[14px] md:hidden">
-          <a
-            href={APP_STORE_URL}
-            className="rounded-full bg-flame px-[16px] py-[9px] text-[13px] font-bold text-white no-underline transition-colors hover:bg-bone hover:text-ink"
-          >
-            Pre-order
-          </a>
+          <ComingSoon tone={useDarkText ? "light" : "dark"} size="sm" />
           <button
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}

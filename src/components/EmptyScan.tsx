@@ -44,7 +44,7 @@ export function EmptyScan() {
         <div className="mt-[30px] flex flex-wrap items-center justify-center gap-[22px]">
           <Link
             href="/"
-            className="rounded-full bg-flame px-[30px] py-[17px] text-[16px] font-bold text-white no-underline transition-colors hover:bg-flame-hover hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone"
+            className="rounded-full bg-flame px-[30px] py-[17px] text-[16px] font-bold text-ink no-underline transition-colors hover:bg-flame-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone"
           >
             Back to home
           </Link>

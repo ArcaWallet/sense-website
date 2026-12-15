@@ -11,7 +11,7 @@ export function BalanceTracking() {
   return (
     <section className="grid grid-cols-1 items-center gap-[40px] bg-bone px-[5vw] py-[64px] text-ink md:grid-cols-2 md:gap-[6vw] md:py-[120px]">
       <Reveal>
-        <div className="font-mono text-[11.5px] tracking-[0.18em] text-flame uppercase">
+        <div className="font-mono text-[11.5px] tracking-[0.18em] text-ink-muted uppercase">
           Balance tracking
         </div>
         <h2 className="mt-[20px] text-[clamp(32px,4.2vw,56px)] leading-[1.02] tracking-[-0.04em] font-bold">

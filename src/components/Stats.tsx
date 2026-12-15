@@ -48,7 +48,7 @@ export function Stats() {
               target={stat.target}
               prefix={stat.prefix}
               suffix={stat.suffix}
-              className="text-[clamp(48px,6vw,84px)] leading-none font-bold tracking-[-0.045em]"
+              className="text-[clamp(48px,6vw,84px)] leading-none font-bold tracking-[-0.045em] tabular-nums"
             />
             <p className="mt-[12px] max-w-[300px] text-[17px] leading-[1.5] text-bone/65">
               {stat.body}
