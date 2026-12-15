@@ -142,7 +142,7 @@ export function Nav({ darkTop = false }: { darkTop?: boolean }) {
         >
           <Image
             src="/assets/sense-logo.png"
-            alt="Sense"
+            alt=""
             width={52}
             height={52}
             className="block h-[40px] w-[40px] md:h-[52px] md:w-[52px]"

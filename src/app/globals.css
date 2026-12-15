@@ -40,6 +40,10 @@ body:has([data-not-found]) [data-site-footer] {
     -webkit-font-smoothing: antialiased;
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
   a {
     color: var(--color-flame);
   }

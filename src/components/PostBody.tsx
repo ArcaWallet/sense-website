@@ -2,6 +2,20 @@ import Image from "next/image";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import type { PortableTextBlock } from "next-sanity";
 import { urlFor } from "@/sanity/lib/image";
+import { SITE_URL } from "@/lib/constants";
+
+// Links to our own pages stay in the same tab; everything else opens a new one.
+function isExternal(href: string | undefined) {
+  if (!href || href.startsWith("/") || href.startsWith("#")) return false;
+  try {
+    const url = new URL(href);
+    // mailto:, tel: and similar hand off to another app, so they don't need a new tab.
+    if (url.protocol !== "http:" && url.protocol !== "https:") return false;
+    return url.hostname.replace(/^www\./, "") !== new URL(SITE_URL).hostname.replace(/^www\./, "");
+  } catch {
+    return false;
+  }
+}
 
 const components: PortableTextComponents = {
   block: {
@@ -30,8 +44,7 @@ const components: PortableTextComponents = {
     link: ({ value, children }) => (
       <a
         href={value?.href}
-        target="_blank"
-        rel="noopener noreferrer"
+        {...(isExternal(value?.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         className="text-ink underline decoration-flame decoration-2 underline-offset-2 hover:text-flame-hover"
       >
         {children}
