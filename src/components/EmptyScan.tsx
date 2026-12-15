@@ -10,7 +10,7 @@ const corners = [
 
 export function EmptyScan() {
   return (
-    <main className="relative flex flex-1 items-center justify-center overflow-hidden bg-ink px-[5vw] pt-[120px] pb-[80px] text-center text-bone">
+    <div data-not-found className="relative flex flex-1 items-center justify-center overflow-hidden bg-ink px-[5vw] pt-[120px] pb-[80px] text-center text-bone">
       <ForceNavDarkTop />
       <div className="pointer-events-none absolute top-1/2 left-1/2 h-[1100px] w-[1100px] -translate-x-1/2 -translate-y-[54%] rounded-full border-[26px] border-bone/[.045]" />
       <div className="pointer-events-none absolute top-1/2 left-1/2 h-[640px] w-[640px] -translate-x-1/2 -translate-y-[54%] rounded-full border-[20px] border-flame/[.09]" />
@@ -32,7 +32,7 @@ export function EmptyScan() {
               000 404 000
             </div>
           </div>
-          <span className="absolute inset-x-[6px] top-1/2 h-[2px] animate-[sweep_2.6s_cubic-bezier(.45,0,.55,1)_infinite_alternate] rounded-[2px] bg-flame shadow-[0_0_14px_2px_rgba(232,80,58,.55)]" />
+          <span className="absolute inset-x-[6px] top-1/2 h-[2px] animate-[sweep_2.6s_cubic-bezier(.45,0,.55,1)_infinite_alternate] motion-reduce:animate-none rounded-[2px] bg-flame shadow-[0_0_14px_2px_rgba(232,80,58,.55)]" />
         </div>
 
         <h1 className="mt-[36px] text-[clamp(36px,6vw,64px)] leading-[0.98] font-bold tracking-[-0.045em] text-balance md:mt-[44px]">
@@ -44,7 +44,7 @@ export function EmptyScan() {
         <div className="mt-[30px] flex flex-wrap items-center justify-center gap-[22px]">
           <Link
             href="/"
-            className="rounded-full bg-flame px-[30px] py-[17px] text-[16px] font-bold text-white no-underline transition-colors hover:bg-flame-hover hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone"
+            className="rounded-full bg-flame px-[30px] py-[17px] text-[16px] font-bold text-ink no-underline transition-colors hover:bg-flame-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone"
           >
             Back to home
           </Link>
@@ -56,6 +56,6 @@ export function EmptyScan() {
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

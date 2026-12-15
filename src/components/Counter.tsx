@@ -15,13 +15,16 @@ export function Counter({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [value, setValue] = useState(0);
+  // Start at the real value so the server HTML (crawlers, link previews, no-JS)
+  // shows the stat; the count-up from zero only runs once it scrolls into view.
+  const [value, setValue] = useState(target);
   const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     const el = ref.current;
     if (!el || reducedMotion) return;
 
+    let frame = 0;
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -32,9 +35,9 @@ export function Counter({
             const p = Math.min(1, (now - start) / duration);
             const eased = 1 - Math.pow(1 - p, 3);
             setValue(Math.round(target * eased));
-            if (p < 1) requestAnimationFrame(tick);
+            if (p < 1) frame = requestAnimationFrame(tick);
           };
-          requestAnimationFrame(tick);
+          frame = requestAnimationFrame(tick);
           io.unobserve(el);
         });
       },
@@ -42,14 +45,22 @@ export function Counter({
     );
 
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, [target, reducedMotion]);
+
+  const final = `${prefix}${target.toLocaleString()}${suffix}`;
 
   return (
     <div ref={ref} className={className}>
-      {prefix}
-      {(reducedMotion ? target : value).toLocaleString()}
-      {suffix}
+      <span aria-hidden="true">
+        {prefix}
+        {(reducedMotion ? target : value).toLocaleString()}
+        {suffix}
+      </span>
+      <span className="sr-only">{final}</span>
     </div>
   );
 }

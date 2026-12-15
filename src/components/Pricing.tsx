@@ -1,5 +1,6 @@
-import { APP_STORE_URL, SUPPORT_EMAIL } from "@/lib/constants";
+import { SUPPORT_EMAIL } from "@/lib/constants";
 import { Reveal } from "@/components/Reveal";
+import { ComingSoon } from "@/components/ComingSoon";
 
 export function Pricing() {
   return (
@@ -8,7 +9,7 @@ export function Pricing() {
         <h2 className="m-0 text-[clamp(32px,4.2vw,56px)] leading-none tracking-[-0.04em] font-bold">
           Pricing
         </h2>
-        <span className="font-mono text-[11.5px] leading-[1.6] tracking-[0.14em] text-ink/45 uppercase">
+        <span className="font-mono text-[11.5px] leading-[1.6] tracking-[0.14em] text-ink-muted uppercase">
           No ads
           <br />
           Nothing leaves your phone
@@ -28,12 +29,7 @@ export function Pricing() {
               Unlimited local card storage and every offline feature, secured by your phone&apos;s own encryption.
             </p>
           </div>
-          <a
-            href={APP_STORE_URL}
-            className="mt-[26px] inline-block rounded-full bg-flame px-[22px] py-[15px] text-center text-[15.5px] font-bold text-white no-underline transition-colors hover:bg-bone hover:text-ink"
-          >
-            Pre-order
-          </a>
+          <ComingSoon tone="dark" size="md" className="mt-[26px] self-start" />
         </Reveal>
 
         <Reveal
@@ -45,13 +41,13 @@ export function Pricing() {
               Family
             </div>
             <div className="mt-[16px] mb-[10px] text-[52px] font-bold tracking-[-0.04em]">
-              $3<span className="text-[18px] font-medium text-ink/45">/month</span>
+              $3<span className="text-[18px] font-medium text-ink-muted">/month</span>
             </div>
             <p className="text-[16px] leading-[1.5] text-ink/60">
               Unlimited sharing and transfers for up to six people, with cloud backup for every card.
             </p>
           </div>
-          <span className="mt-[26px] font-mono text-[11.5px] tracking-[0.14em] text-ink/40 uppercase">
+          <span className="mt-[26px] font-mono text-[11.5px] tracking-[0.14em] text-ink-muted uppercase">
             ~6 months out
           </span>
         </Reveal>
@@ -73,7 +69,7 @@ export function Pricing() {
           </div>
           <a
             href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Brand partnership")}`}
-            className="mt-[26px] text-[15px] font-semibold text-sage-ink no-underline transition-colors hover:text-flame"
+            className="mt-[16px] inline-flex min-h-[44px] items-center self-start text-[15px] font-semibold text-sage-ink no-underline transition-colors hover:text-flame"
           >
             Talk to us →
           </a>

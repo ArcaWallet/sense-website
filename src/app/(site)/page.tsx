@@ -5,7 +5,6 @@ import { Stats } from "@/components/Stats";
 import { BalanceTracking } from "@/components/BalanceTracking";
 import { Proximity } from "@/components/Proximity";
 import { Pricing } from "@/components/Pricing";
-import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -17,7 +16,6 @@ export default function Home() {
       <BalanceTracking />
       <Proximity />
       <Pricing />
-      <Footer />
     </>
   );
 }

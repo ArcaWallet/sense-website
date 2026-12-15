@@ -3,7 +3,7 @@ import { Counter } from "@/components/Counter";
 
 const stats = [
   {
-    target: 23,
+    target: 27,
     prefix: "$",
     suffix: "B",
     body: "in unused U.S. gift cards, sitting in drawers and inboxes right now.",
@@ -48,7 +48,7 @@ export function Stats() {
               target={stat.target}
               prefix={stat.prefix}
               suffix={stat.suffix}
-              className="text-[clamp(48px,6vw,84px)] leading-none font-bold tracking-[-0.045em]"
+              className="text-[clamp(48px,6vw,84px)] leading-none font-bold tracking-[-0.045em] tabular-nums"
             />
             <p className="mt-[12px] max-w-[300px] text-[17px] leading-[1.5] text-bone/65">
               {stat.body}
@@ -56,6 +56,19 @@ export function Stats() {
           </Reveal>
         ))}
       </div>
+
+      <p className="mt-[40px] text-[13px] leading-[1.5] text-bone/70 md:mt-[56px]">
+        Source:{" "}
+        <a
+          href="https://www.bankrate.com/archive/gift-cards-survey/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-inherit underline decoration-bone/35 underline-offset-2 transition-colors hover:text-bone"
+        >
+          Bankrate survey
+        </a>{" "}
+        of 2,373 U.S. adults, conducted by YouGov, August 2024.
+      </p>
     </section>
   );
 }
